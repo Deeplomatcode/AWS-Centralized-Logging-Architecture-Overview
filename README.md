@@ -1,91 +1,36 @@
 # AWS Centralized Logging Architecture
 
-This project illustrates a centralized logging architecture on AWS that aggregates logs from multiple AWS accounts into a dedicated Log Archive account. It supports logs from services like Amazon RDS, EKS, and Lambda.
+A reference design for collecting logs from several AWS accounts in one Log Archive account.
 
-## 📊 Architecture Diagram
+> **Status: design only.** This repository contains an architecture diagram, not deployable code.
 
-![AWS Centralized Logging Architecture](AWS_Centralized%20logging%20Architetcture.png)
+## Architecture
 
+![Centralized logging architecture](aws-centralized-logging-architecture.png)
 
-## 🔧 Services Used
+1. Amazon RDS, Amazon EKS and AWS Lambda send logs to Amazon CloudWatch in each application account.
+2. CloudWatch subscription filters forward the logs to the Log Archive account.
+3. Amazon Data Firehose delivers them to Amazon S3.
+4. S3 sends a message to Amazon SQS, so other tools can pick up new logs.
+5. AWS KMS encrypts the stored logs.
 
-- Amazon S3
-- Amazon RDS
-- Amazon EKS
-- AWS Lambda
-- AWS CloudWatch
-- Amazon Kinesis (optional)
-- IAM Policies
-- Step Functions (optional)
+The icon labelled "Amazon KMS" in the application account represents Amazon EKS.
 
-## 📁 Architecture Features
+## Design choices
 
-- Multi-account log collection
-- Secure cross-account S3 access
-- Automated processing and alerting pipelines
-- Scalable and cost-effective log retention
+- **Separate log account:** people working in application accounts can't change the archived logs.
+- **S3 for storage:** lifecycle rules can move older logs to cheaper storage.
+- **SQS for new-log messages:** monitoring or search tools can be added without changing the pipeline.
 
-## 📌 Author
+## Next steps
 
-**Mohammed Bakare**  
-AWS Certified Cloud Practitioner  
-[LinkedIn](https://www.linkedin.com/in/mohammed-bakare-94a655288)
+- Define the design in Terraform or CloudFormation
+- Add cross-account roles and bucket policies
+- Set retention periods and lifecycle rules
 
-# aws-serverless-document-processor
-AWS Serverless architecture for automated document processing
-# AWS Serverless Automated Receipt Processing Tool Architecture
+## Author
 
-This repository contains an AWS serverless architecture diagram for automated document/receipt text extraction and notifications.
+Mohammed Bakare, AWS Certified Cloud Practitioner  
+LinkedIn: https://www.linkedin.com/in/mohammed-bakare-94a655288
 
-## Architecture Overview
-![AWS Architecture Diagram](Automated%20Receipt%20Processing%20Tool%20Architecture.drawio.png)
-
-## Architecture Summary
-
-**Purpose**  
-Automates receipt/document text extraction and notifications without managing infrastructure.
-
-**Components**  
-- **Amazon S3** – Securely stores uploaded documents; triggers processing events  
-- **AWS Lambda** – Orchestrates Textract, DynamoDB, and SES calls  
-- **Amazon Textract** – AI-powered text extraction from structured and unstructured documents  
-- **Amazon DynamoDB** – Low-latency storage of extracted results  
-- **Amazon SES** – Sends user notifications upon completion  
-- **AWS IAM** – Defines and enforces secure access permissions for all services and users  
-
-**Key Benefits**  
-- **Scalable** – Automatically adapts to workload  
-- **Cost-Optimized** – Pay only for actual usage  
-- **Resilient** – High availability with no single point of failure  
-- **Secure** – Role-based access controls with least-privilege permissions  
-- **Serverless** – No infrastructure to manage  
-
-## How to View & Edit the Diagram
-
-- **Editable source**: [`Automated Receipt Processing Tool Architecture.drawio`](Automated%20Receipt%20Processing%20Tool%20Architecture.drawio)  
-- To edit, open `.drawio` file in [draw.io](https://app.diagrams.net/) or [diagrams.net](https://app.diagrams.net/).  
-- You can also re-import the `.png` into draw.io because it was exported with the embedded diagram data.
-
-## Use Cases
-- Automated invoice/receipt processing  
-- Document classification and data extraction workflows  
-- Email-triggered document processing pipelines
-
-## Credits
-Project designed by **Mohammed Bakare**.  
-Inspired by AWS Well-Architected best practices and content from **@David Heys**, **@Kim Brooks**, and **@Lucy Wang (@techwithlucy)**.
-
-## 📌 Author
-
-**Mohammed Bakare**  
-AWS Certified Cloud Practitioner  
-[LinkedIn](https://www.linkedin.com/in/mohammed-bakare-94a655288)
----
----
-
-## ❤️ Support
-
-If this architecture or documentation has been useful, you can support ongoing work via GitHub Sponsors:
-https://github.com/sponsors/Deeplomatcode
-
-
+If this has been useful, you can support my work through [GitHub Sponsors](https://github.com/sponsors/Deeplomatcode).
