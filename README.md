@@ -30,7 +30,7 @@ The icon labelled "Amazon KMS" in the application account represents Amazon EKS.
 
 ## Author
 
-Mohammed Bakare, AWS Certified Solutions Architect – Associate  
+Mohammed Bakare, AWS Certified Cloud Practitioner  
 LinkedIn: https://www.linkedin.com/in/mohammed-bakare-94a655288
 
 If this has been useful, you can support my work through [GitHub Sponsors](https://github.com/sponsors/Deeplomatcode).
